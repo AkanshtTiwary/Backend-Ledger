@@ -9,10 +9,12 @@ const accountSchema = new mongoose.Schema({
         index: true
     },
     status: {
+        type: String,
         enum:{
             values:["ACTIVE","FROZEN","CLOSED"],
-            message:"Status can be either ACTIVE, FROZEN OR CLOSED"
-        }
+            message:"Status can be either ACTIVE, FROZEN OR CLOSED",
+        },
+        default:"ACTIVE"
     },
     currency:{
         type: String,
