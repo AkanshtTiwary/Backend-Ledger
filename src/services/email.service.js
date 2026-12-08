@@ -58,6 +58,47 @@ The Backend Ledger Team`;
   await sendEmail(userEmail, subject, text, html);
 }
 
+async function sendTransactionEmail(userEmail, name, transactionDetails) {
+  const subject = 'Transaction Notification';
+
+  const text = `Hello ${name},
+
+A new transaction has been made on your account:
+${transactionDetails}
+
+Best regards,
+The Backend Ledger Team`;
+
+  const html = `<p>Hello ${name},</p>
+<p>A new transaction has been made on your account:</p>
+<p>${transactionDetails}</p>
+<p>Best regards,<br>The Backend Ledger Team</p>`;
+await sendEmail(userEmail, subject, text, html);
+}
+async function sendTransactionFailureEmail(userEmail, name, transactionDetails) {
+  const subject = 'Transaction Failure Notification';
+
+  const text = `Hello ${name},
+
+We regret to inform you that a transaction on your account has failed:
+${transactionDetails}
+
+Please check your account and try again.
+
+Best regards,
+The Backend Ledger Team`;
+
+  const html = `<p>Hello ${name},</p>
+<p>We regret to inform you that a transaction on your account has failed:</p>
+<p>${transactionDetails}</p>
+<p>Please check your account and try again.</p>
+<p>Best regards,<br>The Backend Ledger Team</p>`;
+
+  await sendEmail(userEmail, subject, text, html);
+}
+
 module.exports = {
-    sendRegistrationEmail
-};
+  sendRegistrationEmail,
+  sendTransactionEmail,
+  sendTransactionFailureEmail
+};  
