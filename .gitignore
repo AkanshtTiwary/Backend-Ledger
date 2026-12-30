@@ -7,3 +7,5 @@ logs/
 coverage/
 dist/
 .DS_Store
+*.pem
+*.key
